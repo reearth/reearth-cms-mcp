@@ -60,17 +60,26 @@ func assertKeyValueHidden(t *testing.T, out string) {
 }
 
 func TestGetProjectHidesAPIKeyValues(t *testing.T) {
-	res, _, _ := newTestHandler(t).GetProject(context.Background(), nil, GetProjectArgs{ProjectID: "p1"})
+	res, _, err := newTestHandler(t).GetProject(context.Background(), nil, GetProjectArgs{ProjectID: "p1"})
+	if err != nil {
+		t.Fatal(err)
+	}
 	assertKeyValueHidden(t, text(t, res))
 }
 
 func TestListProjectsHidesAPIKeyValues(t *testing.T) {
-	res, _, _ := newTestHandler(t).ListProjects(context.Background(), nil, ListProjectsArgs{})
+	res, _, err := newTestHandler(t).ListProjects(context.Background(), nil, ListProjectsArgs{})
+	if err != nil {
+		t.Fatal(err)
+	}
 	assertKeyValueHidden(t, text(t, res))
 }
 
 func TestUpdateProjectHidesAPIKeyValues(t *testing.T) {
-	res, _, _ := newTestHandler(t).UpdateProject(context.Background(), nil, UpdateProjectArgs{ProjectID: "p1", Name: "x"})
+	res, _, err := newTestHandler(t).UpdateProject(context.Background(), nil, UpdateProjectArgs{ProjectID: "p1", Name: "x"})
+	if err != nil {
+		t.Fatal(err)
+	}
 	assertKeyValueHidden(t, text(t, res))
 }
 
