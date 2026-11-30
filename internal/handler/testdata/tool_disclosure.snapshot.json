@@ -1,0 +1,265 @@
+{
+  "comment_to_asset": {
+    "class": "none"
+  },
+  "comment_to_item": {
+    "class": "none"
+  },
+  "copy_model": {
+    "class": "content",
+    "paths": {
+      "key": "returned",
+      "metadataSchema.fields[].key": "returned",
+      "schema.fields[].key": "returned"
+    }
+  },
+  "create_asset": {
+    "class": "private-url",
+    "paths": {
+      "url": "returned"
+    }
+  },
+  "create_field": {
+    "class": "content",
+    "paths": {
+      "key": "returned"
+    }
+  },
+  "create_group": {
+    "class": "content",
+    "paths": {
+      "fields[].key": "returned",
+      "key": "returned",
+      "schema.fields[].key": "returned"
+    }
+  },
+  "create_item": {
+    "class": "content",
+    "paths": {
+      "fields[].key": "returned",
+      "fields[].value": "returned",
+      "metadataFields[].key": "returned",
+      "metadataFields[].value": "returned"
+    }
+  },
+  "create_model": {
+    "class": "content",
+    "paths": {
+      "key": "returned",
+      "metadataSchema.fields[].key": "returned",
+      "schema.fields[].key": "returned"
+    }
+  },
+  "delete_asset": {
+    "class": "none"
+  },
+  "delete_asset_comment": {
+    "class": "none"
+  },
+  "delete_field": {
+    "class": "none"
+  },
+  "delete_group": {
+    "class": "none"
+  },
+  "delete_item": {
+    "class": "none"
+  },
+  "delete_item_comment": {
+    "class": "none"
+  },
+  "delete_model": {
+    "class": "none"
+  },
+  "get_asset": {
+    "class": "private-url",
+    "paths": {
+      "url": "returned"
+    }
+  },
+  "get_group": {
+    "class": "content",
+    "paths": {
+      "fields[].key": "returned",
+      "key": "returned",
+      "schema.fields[].key": "returned"
+    }
+  },
+  "get_item": {
+    "class": "content",
+    "paths": {
+      "fields[].key": "returned",
+      "fields[].value": "returned",
+      "metadataFields[].key": "returned",
+      "metadataFields[].value": "returned"
+    }
+  },
+  "get_items_as_csv": {
+    "class": "content"
+  },
+  "get_items_as_geojson": {
+    "class": "content"
+  },
+  "get_model": {
+    "class": "content",
+    "paths": {
+      "key": "returned",
+      "metadataSchema.fields[].key": "returned",
+      "schema.fields[].key": "returned"
+    }
+  },
+  "get_model_metadata_schema": {
+    "class": "content"
+  },
+  "get_model_schema": {
+    "class": "content"
+  },
+  "get_project": {
+    "class": "secret-removed",
+    "paths": {
+      "accessibility.apiKeys": "returned",
+      "accessibility.apiKeys[].description": "returned",
+      "accessibility.apiKeys[].id": "returned",
+      "accessibility.apiKeys[].key": "removed",
+      "accessibility.apiKeys[].name": "returned",
+      "accessibility.apiKeys[].publication": "returned",
+      "accessibility.apiKeys[].publication.publicAssets": "returned",
+      "accessibility.apiKeys[].publication.publicModels": "returned",
+      "accessibility.publication": "returned",
+      "accessibility.publication.publicAssets": "returned",
+      "accessibility.publication.publicModels": "returned",
+      "accessibility.visibility": "returned"
+    }
+  },
+  "list_asset_comments": {
+    "class": "content",
+    "paths": {
+      "comments[].authorId": "returned",
+      "comments[].authorType": "returned"
+    }
+  },
+  "list_assets": {
+    "class": "private-url",
+    "paths": {
+      "items[].url": "returned"
+    }
+  },
+  "list_groups": {
+    "class": "content",
+    "paths": {
+      "groups[].fields[].key": "returned",
+      "groups[].key": "returned",
+      "groups[].schema.fields[].key": "returned"
+    }
+  },
+  "list_item_comments": {
+    "class": "content",
+    "paths": {
+      "comments[].authorId": "returned",
+      "comments[].authorType": "returned"
+    }
+  },
+  "list_items": {
+    "class": "content",
+    "paths": {
+      "items[].fields[].key": "returned",
+      "items[].fields[].value": "returned",
+      "items[].metadataFields[].key": "returned",
+      "items[].metadataFields[].value": "returned"
+    }
+  },
+  "list_models": {
+    "class": "content",
+    "paths": {
+      "models[].key": "returned",
+      "models[].metadataSchema.fields[].key": "returned",
+      "models[].schema.fields[].key": "returned"
+    }
+  },
+  "list_projects": {
+    "class": "secret-removed",
+    "paths": {
+      "projects[].accessibility.apiKeys": "returned",
+      "projects[].accessibility.apiKeys[].description": "returned",
+      "projects[].accessibility.apiKeys[].id": "returned",
+      "projects[].accessibility.apiKeys[].key": "removed",
+      "projects[].accessibility.apiKeys[].name": "returned",
+      "projects[].accessibility.apiKeys[].publication": "returned",
+      "projects[].accessibility.apiKeys[].publication.publicAssets": "returned",
+      "projects[].accessibility.apiKeys[].publication.publicModels": "returned",
+      "projects[].accessibility.publication": "returned",
+      "projects[].accessibility.publication.publicAssets": "returned",
+      "projects[].accessibility.publication.publicModels": "returned",
+      "projects[].accessibility.visibility": "returned"
+    }
+  },
+  "publish_asset": {
+    "class": "none"
+  },
+  "publish_item": {
+    "class": "content",
+    "paths": {
+      "fields[].key": "returned",
+      "fields[].value": "returned",
+      "metadataFields[].key": "returned",
+      "metadataFields[].value": "returned"
+    }
+  },
+  "unpublish_asset": {
+    "class": "none"
+  },
+  "update_asset_comment": {
+    "class": "none"
+  },
+  "update_field": {
+    "class": "content",
+    "paths": {
+      "key": "returned"
+    }
+  },
+  "update_group": {
+    "class": "content",
+    "paths": {
+      "fields[].key": "returned",
+      "key": "returned",
+      "schema.fields[].key": "returned"
+    }
+  },
+  "update_item": {
+    "class": "content",
+    "paths": {
+      "fields[].key": "returned",
+      "fields[].value": "returned",
+      "metadataFields[].key": "returned",
+      "metadataFields[].value": "returned"
+    }
+  },
+  "update_item_comment": {
+    "class": "none"
+  },
+  "update_model": {
+    "class": "content",
+    "paths": {
+      "key": "returned",
+      "metadataSchema.fields[].key": "returned",
+      "schema.fields[].key": "returned"
+    }
+  },
+  "update_project": {
+    "class": "secret-removed",
+    "paths": {
+      "accessibility.apiKeys": "returned",
+      "accessibility.apiKeys[].description": "returned",
+      "accessibility.apiKeys[].id": "returned",
+      "accessibility.apiKeys[].key": "removed",
+      "accessibility.apiKeys[].name": "returned",
+      "accessibility.apiKeys[].publication": "returned",
+      "accessibility.apiKeys[].publication.publicAssets": "returned",
+      "accessibility.apiKeys[].publication.publicModels": "returned",
+      "accessibility.publication": "returned",
+      "accessibility.publication.publicAssets": "returned",
+      "accessibility.publication.publicModels": "returned",
+      "accessibility.visibility": "returned"
+    }
+  }
+}
