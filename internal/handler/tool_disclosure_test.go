@@ -85,14 +85,16 @@ var toolOutputs = map[string]toolOutput{
 	"update_project":            {result: result[cms.ProjectUpdateResponse]("JSON200"), class: classSecretRemoved, removed: projectKeyValue},
 }
 
-var sensitiveName = regexp.MustCompile(`(?i)key|token|secret|password|email|url`)
+var sensitiveName = regexp.MustCompile(`(?i)key|token|secret|password|email|url|value|credential|auth|bearer|signature|cookie|session|private`)
+
+var pinnedTypes = []reflect.Type{reflect.TypeFor[cms.ApiKey](), reflect.TypeFor[cms.Accessibility]()}
 
 var marshalerType = reflect.TypeFor[json.Marshaler]()
 
 func sensitivePaths(t reflect.Type) []string {
 	var paths []string
-	var walk func(t reflect.Type, prefix string, seen []reflect.Type)
-	walk = func(t reflect.Type, prefix string, seen []reflect.Type) {
+	var walk func(t reflect.Type, prefix string, seen []reflect.Type, pin bool)
+	walk = func(t reflect.Type, prefix string, seen []reflect.Type, pin bool) {
 		for t.Kind() == reflect.Pointer {
 			t = t.Elem()
 		}
@@ -101,18 +103,19 @@ func sensitivePaths(t reflect.Type) []string {
 		}
 		switch t.Kind() {
 		case reflect.Slice, reflect.Array:
-			walk(t.Elem(), prefix+"[]", seen)
+			walk(t.Elem(), prefix+"[]", seen, pin)
 		case reflect.Map:
-			walk(t.Elem(), prefix+"{}", seen)
+			walk(t.Elem(), prefix+"{}", seen, pin)
 		case reflect.Struct:
 			seen = append(seen, t)
+			pin = pin || slices.Contains(pinnedTypes, t)
 			for f := range t.Fields() {
 				name, _, _ := strings.Cut(f.Tag.Get("json"), ",")
 				if name == "-" || !f.IsExported() {
 					continue
 				}
 				if name == "" && f.Anonymous {
-					walk(f.Type, prefix, seen)
+					walk(f.Type, prefix, seen, pin)
 					continue
 				}
 				if name == "" {
@@ -122,14 +125,14 @@ func sensitivePaths(t reflect.Type) []string {
 				if prefix != "" {
 					path = prefix + "." + name
 				}
-				if sensitiveName.MatchString(name) {
+				if pin || sensitiveName.MatchString(name) {
 					paths = append(paths, path)
 				}
-				walk(f.Type, path, seen)
+				walk(f.Type, path, seen, pin)
 			}
 		}
 	}
-	walk(t, "", nil)
+	walk(t, "", nil, false)
 	slices.Sort(paths)
 	return slices.Compact(paths)
 }
@@ -213,6 +216,9 @@ func TestToolOutputSnapshot(t *testing.T) {
 
 	const file = "testdata/tool_disclosure.snapshot.json"
 	if os.Getenv("UPDATE_DISCLOSURE") == "1" {
+		if os.Getenv("CI") == "true" {
+			t.Fatal("UPDATE_DISCLOSURE must not be set in CI")
+		}
 		if err := os.WriteFile(file, got, 0o644); err != nil {
 			t.Fatal(err)
 		}

@@ -37,7 +37,9 @@
     "class": "content",
     "paths": {
       "fields[].key": "returned",
-      "metadataFields[].key": "returned"
+      "fields[].value": "returned",
+      "metadataFields[].key": "returned",
+      "metadataFields[].value": "returned"
     }
   },
   "create_model": {
@@ -87,7 +89,9 @@
     "class": "content",
     "paths": {
       "fields[].key": "returned",
-      "metadataFields[].key": "returned"
+      "fields[].value": "returned",
+      "metadataFields[].key": "returned",
+      "metadataFields[].value": "returned"
     }
   },
   "get_items_as_csv": {
@@ -114,11 +118,25 @@
     "class": "secret-removed",
     "paths": {
       "accessibility.apiKeys": "returned",
-      "accessibility.apiKeys[].key": "removed"
+      "accessibility.apiKeys[].description": "returned",
+      "accessibility.apiKeys[].id": "returned",
+      "accessibility.apiKeys[].key": "removed",
+      "accessibility.apiKeys[].name": "returned",
+      "accessibility.apiKeys[].publication": "returned",
+      "accessibility.apiKeys[].publication.publicAssets": "returned",
+      "accessibility.apiKeys[].publication.publicModels": "returned",
+      "accessibility.publication": "returned",
+      "accessibility.publication.publicAssets": "returned",
+      "accessibility.publication.publicModels": "returned",
+      "accessibility.visibility": "returned"
     }
   },
   "list_asset_comments": {
-    "class": "content"
+    "class": "content",
+    "paths": {
+      "comments[].authorId": "returned",
+      "comments[].authorType": "returned"
+    }
   },
   "list_assets": {
     "class": "private-url",
@@ -135,13 +153,19 @@
     }
   },
   "list_item_comments": {
-    "class": "content"
+    "class": "content",
+    "paths": {
+      "comments[].authorId": "returned",
+      "comments[].authorType": "returned"
+    }
   },
   "list_items": {
     "class": "content",
     "paths": {
       "items[].fields[].key": "returned",
-      "items[].metadataFields[].key": "returned"
+      "items[].fields[].value": "returned",
+      "items[].metadataFields[].key": "returned",
+      "items[].metadataFields[].value": "returned"
     }
   },
   "list_models": {
@@ -156,7 +180,17 @@
     "class": "secret-removed",
     "paths": {
       "projects[].accessibility.apiKeys": "returned",
-      "projects[].accessibility.apiKeys[].key": "removed"
+      "projects[].accessibility.apiKeys[].description": "returned",
+      "projects[].accessibility.apiKeys[].id": "returned",
+      "projects[].accessibility.apiKeys[].key": "removed",
+      "projects[].accessibility.apiKeys[].name": "returned",
+      "projects[].accessibility.apiKeys[].publication": "returned",
+      "projects[].accessibility.apiKeys[].publication.publicAssets": "returned",
+      "projects[].accessibility.apiKeys[].publication.publicModels": "returned",
+      "projects[].accessibility.publication": "returned",
+      "projects[].accessibility.publication.publicAssets": "returned",
+      "projects[].accessibility.publication.publicModels": "returned",
+      "projects[].accessibility.visibility": "returned"
     }
   },
   "publish_asset": {
@@ -166,7 +200,9 @@
     "class": "content",
     "paths": {
       "fields[].key": "returned",
-      "metadataFields[].key": "returned"
+      "fields[].value": "returned",
+      "metadataFields[].key": "returned",
+      "metadataFields[].value": "returned"
     }
   },
   "unpublish_asset": {
@@ -193,7 +229,9 @@
     "class": "content",
     "paths": {
       "fields[].key": "returned",
-      "metadataFields[].key": "returned"
+      "fields[].value": "returned",
+      "metadataFields[].key": "returned",
+      "metadataFields[].value": "returned"
     }
   },
   "update_item_comment": {
@@ -211,7 +249,17 @@
     "class": "secret-removed",
     "paths": {
       "accessibility.apiKeys": "returned",
-      "accessibility.apiKeys[].key": "removed"
+      "accessibility.apiKeys[].description": "returned",
+      "accessibility.apiKeys[].id": "returned",
+      "accessibility.apiKeys[].key": "removed",
+      "accessibility.apiKeys[].name": "returned",
+      "accessibility.apiKeys[].publication": "returned",
+      "accessibility.apiKeys[].publication.publicAssets": "returned",
+      "accessibility.apiKeys[].publication.publicModels": "returned",
+      "accessibility.publication": "returned",
+      "accessibility.publication.publicAssets": "returned",
+      "accessibility.publication.publicModels": "returned",
+      "accessibility.visibility": "returned"
     }
   }
 }
