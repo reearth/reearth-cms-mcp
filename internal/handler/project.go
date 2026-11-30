@@ -3,6 +3,7 @@ package handler
 import (
 	"context"
 	"fmt"
+	"slices"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/reearth/reearth-cms-mcp/internal/cms"
@@ -21,7 +22,7 @@ func (h *Handler) GetProject(ctx context.Context, req *mcp.CallToolRequest, args
 		return tool.ErrorResult(fmt.Sprintf("Project not found: status %d", resp.StatusCode())), nil, nil
 	}
 
-	return tool.JSONResult(resp.JSON200), nil, nil
+	return tool.JSONResult(withoutAPIKeyValues(*resp.JSON200)), nil, nil
 }
 
 func (h *Handler) ListProjects(ctx context.Context, req *mcp.CallToolRequest, args ListProjectsArgs) (*mcp.CallToolResult, any, error) {
@@ -48,7 +49,16 @@ func (h *Handler) ListProjects(ctx context.Context, req *mcp.CallToolRequest, ar
 		return tool.ErrorResult(fmt.Sprintf("Failed to list projects: status %d", resp.StatusCode())), nil, nil
 	}
 
-	return tool.JSONResult(resp.JSON200), nil, nil
+	list := *resp.JSON200
+	if list.Projects != nil {
+		projects := make([]cms.Project, len(*list.Projects))
+		for i, p := range *list.Projects {
+			projects[i] = withoutAPIKeyValues(p)
+		}
+		list.Projects = &projects
+	}
+
+	return tool.JSONResult(list), nil, nil
 }
 
 func (h *Handler) UpdateProject(ctx context.Context, req *mcp.CallToolRequest, args UpdateProjectArgs) (*mcp.CallToolResult, any, error) {
@@ -74,5 +84,14 @@ func (h *Handler) UpdateProject(ctx context.Context, req *mcp.CallToolRequest, a
 		return tool.ErrorResult(fmt.Sprintf("Failed to update project: status %d", resp.StatusCode())), nil, nil
 	}
 
-	return tool.JSONResult(resp.JSON200), nil, nil
+	return tool.JSONResult(withoutAPIKeyValues(*resp.JSON200)), nil, nil
+}
+
+func withoutAPIKeyValues(p cms.Project) cms.Project {
+	keys := slices.Clone(p.Accessibility.ApiKeys)
+	for i := range keys {
+		keys[i].Key = ""
+	}
+	p.Accessibility.ApiKeys = keys
+	return p
 }

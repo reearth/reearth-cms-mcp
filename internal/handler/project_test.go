@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
+	"github.com/reearth/reearth-cms-mcp/internal/cms"
 )
 
 const apiKeyValue = "key-value-0123456789"
@@ -71,4 +72,16 @@ func TestListProjectsHidesAPIKeyValues(t *testing.T) {
 func TestUpdateProjectHidesAPIKeyValues(t *testing.T) {
 	res, _, _ := newTestHandler(t).UpdateProject(context.Background(), nil, UpdateProjectArgs{ProjectID: "p1", Name: "x"})
 	assertKeyValueHidden(t, text(t, res))
+}
+
+func TestWithoutAPIKeyValuesKeepsInput(t *testing.T) {
+	p := cms.Project{Accessibility: cms.Accessibility{ApiKeys: []cms.ApiKey{{Name: "reader", Key: apiKeyValue}}}}
+	for range 2 {
+		if got := withoutAPIKeyValues(p).Accessibility.ApiKeys[0].Key; got != "" {
+			t.Fatalf("key value kept: %q", got)
+		}
+	}
+	if p.Accessibility.ApiKeys[0].Key != apiKeyValue {
+		t.Fatalf("input project changed: %q", p.Accessibility.ApiKeys[0].Key)
+	}
 }
